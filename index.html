@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KaziLink - Peer-to-Peer Micro-Task Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Kazi<span>Link</span></span>
+      </a>
+      <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#marketplace">Marketplace</a>
+        <a href="#how-it-works">How It Works</a>
+        <button class="btn btn-primary" id="nav-post-task-btn">+ Post a Task</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-container">
+      <span class="hero-badge">🇰🇪 Kenya's P2P Micro-Task Hub</span>
+      <h1>Get Quick Tasks Done or Earn Extra Income</h1>
+      <p>Connect directly with trusted local peers for typing, design, tutoring, tech help, and more. Instant payouts and real human connections.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-large" id="hero-post-task-btn">+ Post a Task Now</button>
+        <a href="#marketplace" class="btn btn-secondary btn-large">Browse Available Tasks</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Peer-to-Peer</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">KES 0</span>
+          <span class="stat-label">Platform Fees</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">Direct</span>
+          <span class="stat-label">WhatsApp Contact</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Marketplace Section -->
+  <main class="marketplace" id="marketplace">
+    <div class="marketplace-header">
+      <h2>Explore Tasks</h2>
+      <p>Filter open gigs or post your own in seconds.</p>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search tasks by title or keyword..." autocomplete="off">
+      </div>
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="tab-btn active" data-category="All">All Tasks</button>
+        <button class="tab-btn" data-category="Typing & Data Entry">Typing & Data</button>
+        <button class="tab-btn" data-category="Graphic Design">Graphic Design</button>
+        <button class="tab-btn" data-category="Tutoring">Tutoring</button>
+        <button class="tab-btn" data-category="Web & Tech">Web & Tech</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Tasks Grid -->
+    <div class="tasks-grid" id="tasks-grid">
+      <!-- Rendered dynamically by JavaScript -->
+    </div>
+  </main>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-title">
+        <h2>How KaziLink Works</h2>
+        <p>Simple 3-step process to get tasks completed quickly</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Post Your Task</h3>
+          <p>Describe your task, specify your budget in KES, and set your deadline. It takes less than a minute.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Claim & Connect</h3>
+          <p>A worker claims the task, providing their phone details. Both parties connect directly via WhatsApp.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Complete & Pay</h3>
+          <p>Once work is delivered, mark the task completed and settle payment via direct M-Pesa transfer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <a href="#" class="logo footer-logo">⚡ Kazi<span>Link</span></a>
+        <p>Connecting industrious Kenyans to get daily tasks completed fast with trust and transparency.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#marketplace">Browse Marketplace</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#" id="footer-post-link">Post a Task</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li>Typing & Data Entry</li>
+          <li>Graphic Design</li>
+          <li>Tutoring & Homework</li>
+          <li>Web Development & Tech</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Developer Tools</h4>
+        <p>Testing or resetting state? Refresh the initial sample marketplace data anytime.</p>
+        <button class="btn btn-outline" id="reset-demo-btn">🔄 Reset Demo Data</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 KaziLink Marketplace. Built with Pure HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Post Task Form Modal -->
+  <div class="modal" id="post-task-modal">
+    <div class="modal-overlay" id="post-modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Post a New Task</h3>
+        <button class="modal-close" id="close-post-modal-btn">&times;</button>
+      </div>
+      <form id="post-task-form">
+        <div class="form-group">
+          <label for="task-title">Task Title *</label>
+          <input type="text" id="task-title" placeholder="e.g. Type 20 Pages of Handwritten Notes" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-category">Category *</label>
+            <select id="task-category" required>
+              <option value="">Select Category</option>
+              <option value="Typing & Data Entry">Typing & Data Entry</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Tutoring">Tutoring</option>
+              <option value="Web & Tech">Web & Tech</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-budget">Budget (KES) *</label>
+            <input type="number" id="task-budget" min="100" placeholder="e.g. 2500" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-deadline">Deadline *</label>
+            <input type="text" id="task-deadline" placeholder="e.g. 2 Days, Tomorrow 5 PM" required>
+          </div>
+          <div class="form-group">
+            <label for="task-poster">Your Name *</label>
+            <input type="text" id="task-poster" placeholder="e.g. Sarah M." required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-whatsapp">WhatsApp Phone Number *</label>
+          <input type="tel" id="task-whatsapp" placeholder="e.g. +254712345678" required>
+        </div>
+
+        <div class="form-group">
+          <label for="task-description">Task Details & Instructions *</label>
+          <textarea id="task-description" rows="4" placeholder="Provide clear requirements and context..." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-post-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Claim Task Form Modal -->
+  <div class="modal" id="claim-task-modal">
+    <div class="modal-overlay" id="claim-modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Claim Task</h3>
+        <button class="modal-close" id="close-claim-modal-btn">&times;</button>
+      </div>
+      <form id="claim-task-form">
+        <input type="hidden" id="claim-task-id">
+        <div class="form-group">
+          <label>Selected Task</label>
+          <div class="task-summary-box" id="claim-task-summary">--</div>
+        </div>
+
+        <div class="form-group">
+          <label for="worker-name">Your Full Name *</label>
+          <input type="text" id="worker-name" placeholder="e.g. John Kamau" required>
+        </div>
+
+        <div class="form-group">
+          <label for="worker-phone">Your Phone Number (M-Pesa / WhatsApp) *</label>
+          <input type="tel" id="worker-phone" placeholder="e.g. +254798765432" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-claim-btn">Cancel</button>
+          <button type="submit" class="btn btn-success">Confirm & Claim Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
